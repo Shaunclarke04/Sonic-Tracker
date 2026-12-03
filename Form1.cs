@@ -108,7 +108,7 @@ namespace SonicTracker
                 var resizeGrip = new Panel
                 {
                     Name = "resizeGrip" + checkedListBoxNames[i][3..],
-                    Size = new Size(28, 28),
+                    Size = new Size(16, 16),
                     Cursor = Cursors.SizeNWSE,
                     BackColor = SystemColors.Control,
                     AccessibleRole = AccessibleRole.Grip,
