@@ -29,6 +29,8 @@ namespace SonicTracker
                     lblSonicColorsUltimate, lblSonicFrontiers, lblSonicSuperstars, lblSonicDreamTeam, lblSonicShadowGenerations
                 };
 
+            BuildFlowingGameLayout();
+
             //collect all CheckedListBox controls on the form (including nested containers) for overall progress calculations
             checkListBoxes = GetAllControls(this)
                 .OfType<CheckedListBox>()
@@ -42,6 +44,121 @@ namespace SonicTracker
         //Initialize the list of searchable labels
         public List<Label> searchableLabels;
         private List<CheckedListBox> checkListBoxes = new List<CheckedListBox>();
+        private readonly FlowLayoutPanel flowGameContent = new FlowLayoutPanel();
+
+        private void BuildFlowingGameLayout()
+        {
+            string[] checkedListBoxNames =
+            {
+                "clbSonicTheHedgehog1", "clbSonicTheHedgehog2", "clbSonicCD", "clbSonic3AndKnuckles",
+                "clbSonicAndTails", "clbSonicAndTails2", "clbKnucklesChaotix", "clbTailsAdventure",
+                "clbSonicBlast", "clbSonic3DBlast", "clbSonicPocketAdventure", "clbSonicAdventure",
+                "clbSonicAdventure2", "clbSonicAdvance", "clbSonicAdvance2", "clbSonicHeroes",
+                "clbSonicAdvance3", "clbSonicRush", "clbShadowTheHedgehog", "clbSonic06",
+                "clbSonicSecretRings", "clbSonicRushAdventure", "clbSonicUnleashedPS2", "clbSonicUnleashedPS3",
+                "clbSonicBlackNight", "clbSonic4E1", "clbSonicColors", "clbSonicGenerations",
+                "clbSonic4E2", "clbSonicLostWorld", "clbSonicBoomLyric", "clbSonicBoomShatteredCrystal",
+                "clbSonicBoomFireIce", "clbSonicMania", "clbSonicForces", "clbSonicColorsUltimate",
+                "clbSonicFrontiers", "clbSonicSuperstars", "clbSonicDreamTeam", "clbSonicShadowGenerations"
+            };
+
+            var controls = GetAllControls(this).ToDictionary(control => control.Name);
+            flowGameContent.Name = "flowGameContent";
+            flowGameContent.FlowDirection = FlowDirection.TopDown;
+            flowGameContent.WrapContents = false;
+            flowGameContent.AutoSize = true;
+            flowGameContent.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            flowGameContent.Padding = new Padding(8, 6, 8, 6);
+            flowGameContent.Margin = Padding.Empty;
+
+            PanelContent.SuspendLayout();
+            PanelContent.Controls.Clear();
+            PanelContent.AutoScrollMinSize = Size.Empty;
+            PanelContent.Controls.Add(flowGameContent);
+
+            for (int i = 0; i < checkedListBoxNames.Length; i++)
+            {
+                var checkedListBox = (CheckedListBox)controls[checkedListBoxNames[i]];
+                var progressBar = (ProgressBar)controls["progBar" + checkedListBoxNames[i][3..]];
+                var title = searchableLabels[i];
+
+                var gameSection = new FlowLayoutPanel
+                {
+                    Name = "section" + checkedListBoxNames[i][3..],
+                    FlowDirection = FlowDirection.TopDown,
+                    WrapContents = false,
+                    AutoSize = true,
+                    AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                    Margin = new Padding(0, 0, 0, 20),
+                    Padding = Padding.Empty
+                };
+
+                title.Margin = new Padding(0, 0, 0, 2);
+                checkedListBox.Margin = new Padding(0, 0, 0, 0);
+                progressBar.Margin = new Padding(0, 2, 0, 0);
+                progressBar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+
+                var resizeGrip = new Panel
+                {
+                    Name = "resizeGrip" + checkedListBoxNames[i][3..],
+                    Height = 10,
+                    Cursor = Cursors.SizeNS,
+                    BackColor = SystemColors.Control,
+                    BorderStyle = BorderStyle.FixedSingle,
+                    AccessibleRole = AccessibleRole.Grip,
+                    AccessibleName = "Resize " + title.Text + " list height",
+                    Margin = new Padding(0, 0, 0, 0)
+                };
+                AttachResizeGrip(resizeGrip, checkedListBox);
+
+                gameSection.Controls.Add(title);
+                gameSection.Controls.Add(checkedListBox);
+                gameSection.Controls.Add(resizeGrip);
+                gameSection.Controls.Add(progressBar);
+                flowGameContent.Controls.Add(gameSection);
+            }
+
+            PanelContent.SizeChanged += (_, _) => UpdateFlowLayoutWidth();
+            PanelContent.ResumeLayout(true);
+            UpdateFlowLayoutWidth();
+        }
+
+        private void UpdateFlowLayoutWidth()
+        {
+            int contentWidth = Math.Max(100, PanelContent.ClientSize.Width - SystemInformation.VerticalScrollBarWidth);
+            flowGameContent.Width = contentWidth;
+
+            foreach (FlowLayoutPanel gameSection in flowGameContent.Controls)
+            {
+                gameSection.Width = Math.Max(80, contentWidth - flowGameContent.Padding.Horizontal);
+                var checkedListBox = gameSection.Controls.OfType<CheckedListBox>().Single();
+                var resizeGrip = gameSection.Controls.OfType<Panel>().Single();
+                var progressBar = gameSection.Controls.OfType<ProgressBar>().Single();
+                checkedListBox.Width = gameSection.ClientSize.Width;
+                resizeGrip.Width = gameSection.ClientSize.Width;
+                progressBar.Width = gameSection.ClientSize.Width;
+            }
+        }
+
+        private void AttachResizeGrip(Panel grip, CheckedListBox checkedListBox)
+        {
+            int startY = 0;
+            int startHeight = 0;
+            grip.MouseDown += (_, e) =>
+            {
+                if (e.Button != MouseButtons.Left) return;
+                startY = Cursor.Position.Y;
+                startHeight = checkedListBox.Height;
+                grip.Capture = true;
+            };
+            grip.MouseMove += (_, e) =>
+            {
+                if (!grip.Capture) return;
+                checkedListBox.Height = Math.Clamp(startHeight + Cursor.Position.Y - startY, 48, 600);
+                grip.Parent?.PerformLayout();
+            };
+            grip.MouseUp += (_, _) => grip.Capture = false;
+        }
 
         //init timer
         private System.Windows.Forms.Timer searchTimer = new System.Windows.Forms.Timer();
@@ -182,7 +299,8 @@ namespace SonicTracker
 
                         PanelContent.BeginInvoke(() =>
                         {
-                            PanelContent.AutoScrollPosition = new Point(0, label.Top);
+                            Point labelPosition = flowGameContent.PointToClient(label.Parent!.PointToScreen(label.Location));
+                            PanelContent.AutoScrollPosition = new Point(0, labelPosition.Y);
                         });
                     };
                 }
