@@ -108,7 +108,7 @@ namespace SonicTracker
                 var resizeGrip = new Panel
                 {
                     Name = "resizeGrip" + checkedListBoxNames[i][3..],
-                    Size = new Size(22, 22),
+                    Size = new Size(28, 28),
                     Cursor = Cursors.SizeNWSE,
                     BackColor = SystemColors.Control,
                     AccessibleRole = AccessibleRole.Grip,
@@ -118,6 +118,7 @@ namespace SonicTracker
                 resizeGrip.Paint += (_, e) => DrawResizeGrip(e.Graphics, resizeGrip.ClientRectangle);
                 listHost.Controls.Add(checkedListBox);
                 listHost.Controls.Add(resizeGrip);
+                listHost.Controls.SetChildIndex(resizeGrip, 0);
                 AttachResizeGrip(resizeGrip, listHost, checkedListBox);
 
                 gameSection.Controls.Add(title);
@@ -146,6 +147,7 @@ namespace SonicTracker
                 listHost.Width = gameSection.ClientSize.Width;
                 checkedListBox.Size = listHost.ClientSize;
                 resizeGrip.Location = new Point(listHost.ClientSize.Width - resizeGrip.Width, listHost.ClientSize.Height - resizeGrip.Height);
+                resizeGrip.BringToFront();
                 progressBar.Width = listHost.Width;
             }
         }
@@ -154,11 +156,17 @@ namespace SonicTracker
         {
             int startY = 0;
             int startHeight = 0;
+            grip.MouseEnter += (_, _) => grip.BackColor = SystemColors.ControlLight;
+            grip.MouseLeave += (_, _) =>
+            {
+                if (!grip.Capture) grip.BackColor = SystemColors.Control;
+            };
             grip.MouseDown += (_, e) =>
             {
                 if (e.Button != MouseButtons.Left) return;
                 startY = Cursor.Position.Y;
                 startHeight = listHost.Height;
+                grip.BackColor = SystemColors.ControlDark;
                 grip.Capture = true;
             };
             grip.MouseMove += (_, e) =>
@@ -169,7 +177,11 @@ namespace SonicTracker
                 grip.Location = new Point(listHost.ClientSize.Width - grip.Width, listHost.ClientSize.Height - grip.Height);
                 listHost.Parent?.PerformLayout();
             };
-            grip.MouseUp += (_, _) => grip.Capture = false;
+            grip.MouseUp += (_, _) =>
+            {
+                grip.Capture = false;
+                grip.BackColor = SystemColors.ControlLight;
+            };
         }
 
         private static void DrawResizeGrip(Graphics graphics, Rectangle bounds)
@@ -203,7 +215,6 @@ namespace SonicTracker
         public string github = "https://github.com/Shaunclarke04/Sonic-Tracker";
         public string tb = "https://www.transcendbinary.co.uk";
         public string download = "https://www.transcendbinary.co.uk/gamesApps/sonicTracker/";
-        public string help = "https://docs.transcendbinary.co.uk/software/sonic-tracker/";
 
         //Link Calls
         public void linkWebsite()
@@ -250,15 +261,6 @@ namespace SonicTracker
            new System.Diagnostics.ProcessStartInfo
            {
                FileName = download,
-               UseShellExecute = true
-           });
-        }
-        public void linkHelp()
-        {
-            System.Diagnostics.Process.Start(
-           new System.Diagnostics.ProcessStartInfo
-           {
-               FileName = help,
                UseShellExecute = true
            });
         }
@@ -558,12 +560,12 @@ namespace SonicTracker
         public void checkForUpdates()
         {
 #if DEBUG
-            MessageBox.Show(
-                "Exception: Debug mode - Did not check for updates",
-                "SonicTracker",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-                );
+                MessageBox.Show(
+                    "Exception: Debug mode - Did not check for updates",
+                    "SonicTracker",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                    );
 #else
             Process.Start(Path.Combine(AppContext.BaseDirectory, "Updater.exe"));
 #endif
@@ -628,10 +630,6 @@ namespace SonicTracker
         private void productPageToolStripMenuItem_Click(object sender, EventArgs e)
         {
             linkDownload();
-        }
-        private void toolStripMenuItem1_Click(object sender, EventArgs e)
-        {
-            linkHelp();
         }
 
 
