@@ -94,26 +94,34 @@ namespace SonicTracker
                 };
 
                 title.Margin = new Padding(0, 0, 0, 2);
-                checkedListBox.Margin = new Padding(0, 0, 0, 0);
                 progressBar.Margin = new Padding(0, 2, 0, 0);
                 progressBar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+
+                var listHost = new Panel
+                {
+                    Name = "listHost" + checkedListBoxNames[i][3..],
+                    Size = checkedListBox.Size,
+                    Margin = Padding.Empty
+                };
+                checkedListBox.Location = Point.Empty;
 
                 var resizeGrip = new Panel
                 {
                     Name = "resizeGrip" + checkedListBoxNames[i][3..],
-                    Height = 10,
-                    Cursor = Cursors.SizeNS,
+                    Size = new Size(22, 22),
+                    Cursor = Cursors.SizeNWSE,
                     BackColor = SystemColors.Control,
-                    BorderStyle = BorderStyle.FixedSingle,
                     AccessibleRole = AccessibleRole.Grip,
                     AccessibleName = "Resize " + title.Text + " list height",
                     Margin = new Padding(0, 0, 0, 0)
                 };
-                AttachResizeGrip(resizeGrip, checkedListBox);
+                resizeGrip.Paint += (_, e) => DrawResizeGrip(e.Graphics, resizeGrip.ClientRectangle);
+                listHost.Controls.Add(checkedListBox);
+                listHost.Controls.Add(resizeGrip);
+                AttachResizeGrip(resizeGrip, listHost, checkedListBox);
 
                 gameSection.Controls.Add(title);
-                gameSection.Controls.Add(checkedListBox);
-                gameSection.Controls.Add(resizeGrip);
+                gameSection.Controls.Add(listHost);
                 gameSection.Controls.Add(progressBar);
                 flowGameContent.Controls.Add(gameSection);
             }
@@ -131,16 +139,18 @@ namespace SonicTracker
             foreach (FlowLayoutPanel gameSection in flowGameContent.Controls)
             {
                 gameSection.Width = Math.Max(80, contentWidth - flowGameContent.Padding.Horizontal);
-                var checkedListBox = gameSection.Controls.OfType<CheckedListBox>().Single();
-                var resizeGrip = gameSection.Controls.OfType<Panel>().Single();
+                var listHost = gameSection.Controls.OfType<Panel>().Single();
+                var checkedListBox = listHost.Controls.OfType<CheckedListBox>().Single();
+                var resizeGrip = listHost.Controls.OfType<Panel>().Single();
                 var progressBar = gameSection.Controls.OfType<ProgressBar>().Single();
-                checkedListBox.Width = gameSection.ClientSize.Width;
-                resizeGrip.Width = gameSection.ClientSize.Width;
-                progressBar.Width = gameSection.ClientSize.Width;
+                listHost.Width = gameSection.ClientSize.Width;
+                checkedListBox.Size = listHost.ClientSize;
+                resizeGrip.Location = new Point(listHost.ClientSize.Width - resizeGrip.Width, listHost.ClientSize.Height - resizeGrip.Height);
+                progressBar.Width = listHost.Width;
             }
         }
 
-        private void AttachResizeGrip(Panel grip, CheckedListBox checkedListBox)
+        private void AttachResizeGrip(Panel grip, Panel listHost, CheckedListBox checkedListBox)
         {
             int startY = 0;
             int startHeight = 0;
@@ -148,16 +158,25 @@ namespace SonicTracker
             {
                 if (e.Button != MouseButtons.Left) return;
                 startY = Cursor.Position.Y;
-                startHeight = checkedListBox.Height;
+                startHeight = listHost.Height;
                 grip.Capture = true;
             };
             grip.MouseMove += (_, e) =>
             {
                 if (!grip.Capture) return;
-                checkedListBox.Height = Math.Clamp(startHeight + Cursor.Position.Y - startY, 48, 600);
-                grip.Parent?.PerformLayout();
+                listHost.Height = Math.Clamp(startHeight + Cursor.Position.Y - startY, 48, 600);
+                checkedListBox.Height = listHost.ClientSize.Height;
+                grip.Location = new Point(listHost.ClientSize.Width - grip.Width, listHost.ClientSize.Height - grip.Height);
+                listHost.Parent?.PerformLayout();
             };
             grip.MouseUp += (_, _) => grip.Capture = false;
+        }
+
+        private static void DrawResizeGrip(Graphics graphics, Rectangle bounds)
+        {
+            using var pen = new Pen(SystemColors.ControlDark);
+            for (int offset = 5; offset <= 13; offset += 4)
+                graphics.DrawLine(pen, bounds.Right - offset, bounds.Bottom - 2, bounds.Right - 2, bounds.Bottom - offset);
         }
 
         //init timer
