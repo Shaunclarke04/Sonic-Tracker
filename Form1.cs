@@ -40,7 +40,7 @@ namespace SonicTracker
             FinalizeLoad();
         }
 
-        string version = "v1.2.4";
+        string version = "v1.2.5";
         //Initialize the list of searchable labels
         public List<Label> searchableLabels;
         private List<CheckedListBox> checkListBoxes = new List<CheckedListBox>();
@@ -215,6 +215,7 @@ namespace SonicTracker
         public string github = "https://github.com/Shaunclarke04/Sonic-Tracker";
         public string tb = "https://www.transcendbinary.co.uk";
         public string download = "https://www.transcendbinary.co.uk/gamesApps/sonicTracker/";
+        public string help = "https://docs.transcendbinary.co.uk/software/sonic-tracker/";
 
         //Link Calls
         public void linkWebsite()
@@ -263,6 +264,15 @@ namespace SonicTracker
                FileName = download,
                UseShellExecute = true
            });
+        }
+        public void linkHelp()
+        {
+            System.Diagnostics.Process.Start(
+          new System.Diagnostics.ProcessStartInfo
+          {
+              FileName = help,
+              UseShellExecute = true
+          });
         }
 
         //open settings form when the settings button is clicked
@@ -560,12 +570,12 @@ namespace SonicTracker
         public void checkForUpdates()
         {
 #if DEBUG
-                MessageBox.Show(
-                    "Exception: Debug mode - Did not check for updates",
-                    "SonicTracker",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                    );
+            MessageBox.Show(
+                "Exception: Debug mode - Did not check for updates",
+                "SonicTracker",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+                );
 #else
             Process.Start(Path.Combine(AppContext.BaseDirectory, "Updater.exe"));
 #endif
@@ -630,6 +640,10 @@ namespace SonicTracker
         private void productPageToolStripMenuItem_Click(object sender, EventArgs e)
         {
             linkDownload();
+        }
+        private void helpLinkToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            linkHelp();
         }
 
 

@@ -160,7 +160,7 @@
             toolStripSeparator6 = new ToolStripSeparator();
             exitToolStripMenuItem = new ToolStripMenuItem();
             helpToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem1 = new ToolStripMenuItem();
+            helpLinkToolStripMenuItem = new ToolStripMenuItem();
             aboutToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator1 = new ToolStripSeparator();
             checkForUpdatesToolStripMenuItem = new ToolStripMenuItem();
@@ -1726,16 +1726,17 @@
             // 
             // helpToolStripMenuItem
             // 
-            helpToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItem1, aboutToolStripMenuItem, toolStripSeparator1, checkForUpdatesToolStripMenuItem, toolStripSeparator3, productPageToolStripMenuItem, githubToolStripMenuItem, toolStripSeparator2, websiteToolStripMenuItem, transcendBinaryToolStripMenuItem, toolStripSeparator4, sonicToolStripMenuItem });
+            helpToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { helpLinkToolStripMenuItem, aboutToolStripMenuItem, toolStripSeparator1, checkForUpdatesToolStripMenuItem, toolStripSeparator3, productPageToolStripMenuItem, githubToolStripMenuItem, toolStripSeparator2, websiteToolStripMenuItem, transcendBinaryToolStripMenuItem, toolStripSeparator4, sonicToolStripMenuItem });
             helpToolStripMenuItem.Name = "helpToolStripMenuItem";
             helpToolStripMenuItem.Size = new Size(44, 20);
             helpToolStripMenuItem.Text = "&Help";
             // 
-            // toolStripMenuItem1
+            // helpLinkToolStripMenuItem
             // 
-            toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(180, 22);
-            toolStripMenuItem1.Text = "&Help";
+            helpLinkToolStripMenuItem.Name = "helpLinkToolStripMenuItem";
+            helpLinkToolStripMenuItem.Size = new Size(180, 22);
+            helpLinkToolStripMenuItem.Text = "&Help";
+            helpLinkToolStripMenuItem.Click += helpLinkToolStripMenuItem_Click;
             // 
             // aboutToolStripMenuItem
             // 
@@ -2115,6 +2116,6 @@
         private ToolStripStatusLabel spacer;
         private ToolStripSeparator toolStripSeparator6;
         private ToolStripMenuItem exitToolStripMenuItem;
-        private ToolStripMenuItem toolStripMenuItem1;
+        private ToolStripMenuItem helpLinkToolStripMenuItem;
     }
 }
