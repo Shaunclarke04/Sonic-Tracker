@@ -184,6 +184,7 @@
             spacer = new ToolStripStatusLabel();
             lblOverallPercentage = new ToolStripStatusLabel();
             lblOverallFraction = new ToolStripStatusLabel();
+            toolStripMenuItem1 = new ToolStripMenuItem();
             PanelContent.SuspendLayout();
             PanelHeader.SuspendLayout();
             menuStrip1.SuspendLayout();
@@ -1725,7 +1726,7 @@
             // 
             // helpToolStripMenuItem
             // 
-            helpToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { aboutToolStripMenuItem, toolStripSeparator1, checkForUpdatesToolStripMenuItem, toolStripSeparator3, productPageToolStripMenuItem, githubToolStripMenuItem, toolStripSeparator2, websiteToolStripMenuItem, transcendBinaryToolStripMenuItem, toolStripSeparator4, sonicToolStripMenuItem });
+            helpToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItem1, aboutToolStripMenuItem, toolStripSeparator1, checkForUpdatesToolStripMenuItem, toolStripSeparator3, productPageToolStripMenuItem, githubToolStripMenuItem, toolStripSeparator2, websiteToolStripMenuItem, transcendBinaryToolStripMenuItem, toolStripSeparator4, sonicToolStripMenuItem });
             helpToolStripMenuItem.Name = "helpToolStripMenuItem";
             helpToolStripMenuItem.Size = new Size(44, 20);
             helpToolStripMenuItem.Text = "&Help";
@@ -1733,69 +1734,69 @@
             // aboutToolStripMenuItem
             // 
             aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            aboutToolStripMenuItem.Size = new Size(173, 22);
+            aboutToolStripMenuItem.Size = new Size(180, 22);
             aboutToolStripMenuItem.Text = "&About";
             aboutToolStripMenuItem.Click += aboutToolStripMenuItem_Click;
             // 
             // toolStripSeparator1
             // 
             toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new Size(170, 6);
+            toolStripSeparator1.Size = new Size(177, 6);
             // 
             // checkForUpdatesToolStripMenuItem
             // 
             checkForUpdatesToolStripMenuItem.Name = "checkForUpdatesToolStripMenuItem";
-            checkForUpdatesToolStripMenuItem.Size = new Size(173, 22);
+            checkForUpdatesToolStripMenuItem.Size = new Size(180, 22);
             checkForUpdatesToolStripMenuItem.Text = "Check For &Updates";
             checkForUpdatesToolStripMenuItem.Click += checkForUpdatesToolStripMenuItem_Click;
             // 
             // toolStripSeparator3
             // 
             toolStripSeparator3.Name = "toolStripSeparator3";
-            toolStripSeparator3.Size = new Size(170, 6);
+            toolStripSeparator3.Size = new Size(177, 6);
             // 
             // productPageToolStripMenuItem
             // 
             productPageToolStripMenuItem.Name = "productPageToolStripMenuItem";
-            productPageToolStripMenuItem.Size = new Size(173, 22);
+            productPageToolStripMenuItem.Size = new Size(180, 22);
             productPageToolStripMenuItem.Text = "Product &Page";
             productPageToolStripMenuItem.Click += productPageToolStripMenuItem_Click;
             // 
             // githubToolStripMenuItem
             // 
             githubToolStripMenuItem.Name = "githubToolStripMenuItem";
-            githubToolStripMenuItem.Size = new Size(173, 22);
+            githubToolStripMenuItem.Size = new Size(180, 22);
             githubToolStripMenuItem.Text = "Project &Github";
             githubToolStripMenuItem.Click += githubToolStripMenuItem_Click;
             // 
             // toolStripSeparator2
             // 
             toolStripSeparator2.Name = "toolStripSeparator2";
-            toolStripSeparator2.Size = new Size(170, 6);
+            toolStripSeparator2.Size = new Size(177, 6);
             // 
             // websiteToolStripMenuItem
             // 
             websiteToolStripMenuItem.Name = "websiteToolStripMenuItem";
-            websiteToolStripMenuItem.Size = new Size(173, 22);
+            websiteToolStripMenuItem.Size = new Size(180, 22);
             websiteToolStripMenuItem.Text = "My &Website";
             websiteToolStripMenuItem.Click += websiteToolStripMenuItem_Click;
             // 
             // transcendBinaryToolStripMenuItem
             // 
             transcendBinaryToolStripMenuItem.Name = "transcendBinaryToolStripMenuItem";
-            transcendBinaryToolStripMenuItem.Size = new Size(173, 22);
+            transcendBinaryToolStripMenuItem.Size = new Size(180, 22);
             transcendBinaryToolStripMenuItem.Text = "&Transcend Binary";
             transcendBinaryToolStripMenuItem.Click += transcendBinaryToolStripMenuItem_Click;
             // 
             // toolStripSeparator4
             // 
             toolStripSeparator4.Name = "toolStripSeparator4";
-            toolStripSeparator4.Size = new Size(170, 6);
+            toolStripSeparator4.Size = new Size(177, 6);
             // 
             // sonicToolStripMenuItem
             // 
             sonicToolStripMenuItem.Name = "sonicToolStripMenuItem";
-            sonicToolStripMenuItem.Size = new Size(173, 22);
+            sonicToolStripMenuItem.Size = new Size(180, 22);
             sonicToolStripMenuItem.Text = "&Sonic's Website";
             sonicToolStripMenuItem.Click += sonicToolStripMenuItem_Click;
             // 
@@ -1920,6 +1921,13 @@
             lblOverallFraction.Name = "lblOverallFraction";
             lblOverallFraction.Size = new Size(22, 17);
             lblOverallFraction.Text = "x/x";
+            // 
+            // toolStripMenuItem1
+            // 
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(180, 22);
+            toolStripMenuItem1.Text = "&Help";
+            toolStripMenuItem1.Click += toolStripMenuItem1_Click;
             // 
             // Form1
             // 
@@ -2107,5 +2115,6 @@
         private ToolStripStatusLabel spacer;
         private ToolStripSeparator toolStripSeparator6;
         private ToolStripMenuItem exitToolStripMenuItem;
+        private ToolStripMenuItem toolStripMenuItem1;
     }
 }
